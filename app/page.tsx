@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Hero } from "@/components/Hero";
+import { OfferPopup } from "@/components/OfferPopup";
 import { Reviews } from "@/components/Reviews";
 import { BeforeAfterBlock, Heading, QuoteBlock, Reasons, ServiceCards, StepsShort } from "@/components/Sections";
 import { WorkTile } from "@/components/WorkGrid";
@@ -36,6 +37,7 @@ export default function Home() {
       <StepsShort />
       <Reviews />
       <div className="bg-forest"><QuoteBlock /></div>
+      <OfferPopup />
     </>
   );
 }
