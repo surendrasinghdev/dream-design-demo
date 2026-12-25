@@ -84,7 +84,7 @@ export default function Home() {
           <div className="section wrap grid items-center gap-7 lg:grid-cols-[20rem_1fr] lg:gap-16">
             <div>
               <h2><span className="eyebrow block text-leaf-bright">Before and after</span><span className="title block">Drag to see the change</span></h2>
-              <p className="mt-4 text-sage">Sample only: the “before” is the same photo, recolored to show how this slider works. Kyle’s real before and after shots go here.</p>
+              <p className="mt-4 text-sage">Sample photos to show how this slider works, not Kyle’s work. His own before and after shots go here.</p>
             </div>
             <div data-reveal=""><BeforeAfter before="sample-before" after="sample-after" /></div>
           </div>
