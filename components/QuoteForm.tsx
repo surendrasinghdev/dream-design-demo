@@ -4,13 +4,13 @@ import { useState } from "react";
 import { jobTypes } from "@/lib/services";
 import { Icon } from "./Icon";
 
-const field = "block h-13 w-full border border-[#8a9688] bg-white px-4 text-ink";
+const field = "block h-13 w-full rounded-lg border border-[#8a9688] bg-white px-4 text-ink";
 const label = "block text-base font-medium";
 
 export function QuoteForm({ job = "" }: { job?: string }) {
   const [sent, setSent] = useState(false);
   return (
-    <form className="on-light self-start bg-white p-5 text-ink sm:p-10" onSubmit={(e) => { e.preventDefault(); setSent(true); }}>
+    <form className="on-light self-start rounded-2xl bg-white p-5 text-ink sm:p-10" onSubmit={(e) => { e.preventDefault(); setSent(true); }}>
       <div className="grid gap-4 sm:grid-cols-2 sm:gap-5">
         <label className={label}>Name
           <input className={`${field} mt-1.5`} name="name" autoComplete="name" required />
@@ -33,7 +33,7 @@ export function QuoteForm({ job = "" }: { job?: string }) {
         </label>
       </div>
       <button className="btn-leaf mt-6 w-full text-lg" type="submit">Get my quote</button>
-      <p role="status" className={sent ? "mt-5 border-l-4 border-leaf bg-mist p-4 font-medium" : ""}>
+      <p role="status" className={sent ? "mt-5 rounded-lg border-l-4 border-leaf bg-mist p-4 font-medium" : ""}>
         {sent && "This is a design concept, so nothing was sent."}
       </p>
     </form>

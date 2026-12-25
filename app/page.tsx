@@ -27,7 +27,7 @@ export default function Home() {
           <Heading center small="Our" big="Recent work" />
           <p className="mx-auto mt-4 max-w-[36rem] text-sage">Every photo here is from a job by Kyle and his crew.</p>
         </div>
-        <ul className="grid grid-cols-2 lg:grid-cols-3">
+        <ul className="wrap grid grid-cols-2 gap-3 lg:grid-cols-3 lg:gap-4">
           {work.slice(0, 6).map((w) => <WorkTile key={w.src} src={w.src} alt={w.alt} />)}
         </ul>
         <p className="wrap pt-8 text-center lg:pt-12"><Link href="/our-work/" className="btn-leaf">See all our work</Link></p>

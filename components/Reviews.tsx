@@ -8,7 +8,7 @@ import { Stars } from "./Stars";
 export function Reviews() {
   const [i, setI] = useState(0);
   const go = (d: number) => setI((i + d + reviews.length) % reviews.length);
-  const arrow = "flex size-13 cursor-pointer items-center justify-center border-2 border-leaf-dark text-leaf-dark transition-colors hover:bg-leaf-dark hover:text-white";
+  const arrow = "flex size-13 cursor-pointer items-center justify-center rounded-lg border-2 border-leaf-dark text-leaf-dark transition-colors hover:bg-leaf-dark hover:text-white";
   return (
     <section id="reviews" className="on-light section bg-white text-ink">
       <div className="wrap">
@@ -16,7 +16,7 @@ export function Reviews() {
           <h2><span className="eyebrow block text-leaf-dark">What our</span><span className="title block">Customers say</span></h2>
           <a href={site.google} target="_blank" rel="noreferrer" className="btn bg-leaf-dark text-white hover:bg-forest">Read all reviews on Google</a>
         </div>
-        <div className="mt-7 grid shadow-[0_12px_40px_rgb(22_36_21/0.14)] lg:grid-cols-[22rem_1fr]">
+        <div className="mt-7 grid overflow-hidden rounded-2xl shadow-[0_12px_40px_rgb(22_36_21/0.14)] lg:grid-cols-[22rem_1fr]">
           <div className="flex items-center gap-x-4 bg-forest px-6 py-4 text-white lg:flex-col lg:items-start lg:justify-center lg:p-12">
             <p className="text-4xl font-light lg:text-7xl">4.5</p>
             <Stars rating={4.5} className="h-5 lg:mt-3 lg:h-7" />

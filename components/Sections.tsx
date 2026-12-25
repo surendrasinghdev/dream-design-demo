@@ -39,17 +39,17 @@ export function ServiceCards() {
     <ul className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
       {services.map((s, n) => (
         <li key={s.slug} data-reveal="" style={delay(n % 4)} className={n === 0 ? "lg:col-span-2" : ""}>
-          <Link href={`/services/${s.slug}/`} className="group relative isolate flex h-48 flex-col justify-end overflow-hidden p-4 sm:h-72 sm:p-6 lg:h-80">
+          <Link href={`/services/${s.slug}/`} className="group relative isolate flex h-48 flex-col justify-end overflow-hidden rounded-xl p-4 sm:h-72 sm:p-6 lg:h-80">
             <img src={img(s.cover.src)} width={1000} height={750} alt="" loading="lazy" className="absolute inset-0 -z-20 size-full object-cover transition-transform duration-500 group-hover:scale-105" />
             <span className="photo-fade absolute inset-0 -z-10" />
             <h3 className="text-lg leading-tight font-semibold sm:text-2xl">{s.title}</h3>
             <p className="mt-1 text-base max-sm:hidden">{s.short}</p>
-            <span className="mt-3 h-1 w-10 bg-leaf transition-all group-hover:w-20" />
+            <span className="mt-3 h-1 w-10 rounded-full bg-leaf transition-all group-hover:w-20" />
           </Link>
         </li>
       ))}
       <li className="flex">
-        <Link href="/contact/" className="flex w-full flex-col justify-between bg-leaf p-4 text-forest-deep transition-colors hover:bg-leaf-bright sm:p-6 lg:hidden">
+        <Link href="/contact/" className="flex w-full flex-col justify-between rounded-xl bg-leaf p-4 text-forest-deep transition-colors hover:bg-leaf-bright sm:p-6 lg:hidden">
           <span className="text-lg leading-tight font-semibold sm:text-2xl">Not sure? Ask us</span><Icon name="right" className="size-7" />
         </Link>
       </li>
@@ -69,8 +69,8 @@ export function Reasons() {
       <Heading center small="Why choose" big="Kyle and his crew?" />
       <div className="mt-8 grid gap-3 lg:mt-12 lg:grid-cols-3 lg:gap-5">
         {reasons.map((r, n) => (
-          <article key={r.title} data-reveal="" style={delay(n, 100)} className="grid grid-cols-[auto_1fr] gap-x-4 border border-forest-line p-5 transition-colors hover:border-leaf lg:block lg:p-10 lg:text-center">
-            <span className="row-span-2 flex size-12 items-center justify-center bg-leaf text-forest-deep lg:mx-auto lg:size-18"><Icon name={r.icon} className="size-7 lg:size-9" /></span>
+          <article key={r.title} data-reveal="" style={delay(n, 100)} className="grid grid-cols-[auto_1fr] gap-x-4 rounded-xl border border-forest-line p-5 transition-colors hover:border-leaf lg:block lg:p-10 lg:text-center">
+            <span className="row-span-2 flex size-12 items-center justify-center rounded-lg bg-leaf text-forest-deep lg:mx-auto lg:rounded-xl lg:size-18"><Icon name={r.icon} className="size-7 lg:size-9" /></span>
             <h3 className="text-lg font-semibold lg:mt-6 lg:text-2xl">{r.title}</h3>
             <p className="mt-1 text-base text-sage lg:mt-3 lg:text-[1.0625rem]">{r.text}</p>
           </article>
@@ -93,7 +93,7 @@ export function StepsShort() {
         <Heading center light small="How it works" big="Three steps to a new room" />
         <ol className="mt-8 grid gap-3 lg:mt-12 lg:grid-cols-3 lg:gap-5">
           {steps.map((s, n) => (
-            <li key={s.title} data-reveal="" style={delay(n, 100)} className="grid grid-cols-[auto_1fr] gap-x-4 bg-white p-5 lg:block lg:p-10">
+            <li key={s.title} data-reveal="" style={delay(n, 100)} className="grid grid-cols-[auto_1fr] gap-x-4 rounded-xl bg-white p-5 lg:block lg:p-10">
               <div className="row-span-2 flex items-center justify-between text-leaf-dark">
                 <Icon name={s.icon} className="size-12 max-lg:hidden" />
                 <span className="w-8 text-center text-5xl font-light" aria-hidden="true">{n + 1}</span>

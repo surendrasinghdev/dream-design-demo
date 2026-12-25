@@ -76,7 +76,7 @@ export function Hero() {
         <div className="flex">
           {slides.map((s, n) => (
             <button key={s.photo} type="button" onClick={() => go(n)} aria-label={`Show ${s.label}`} aria-current={n === at} className="flex h-12 cursor-pointer items-center pr-2">
-              <span className={`h-1 overflow-hidden transition-[width] duration-300 ${n === at ? "w-12 bg-white/30" : "w-6 bg-white/45"}`}>
+              <span className={`h-1 overflow-hidden rounded-full transition-[width] duration-300 ${n === at ? "w-12 bg-white/30" : "w-6 bg-white/45"}`}>
                 {n === at && <span key={`${at}${running}`} className={`block h-full bg-leaf-bright ${running ? "slide-bar" : ""}`} style={{ animationDuration: `${SECONDS}s` }} />}
               </span>
             </button>
@@ -84,12 +84,12 @@ export function Hero() {
         </div>
         <div className="flex">
           <button type="button" aria-label={playing ? "Pause slides" : "Play slides"} onClick={() => setPlaying(!playing)} className="flex size-12 cursor-pointer items-center justify-center self-center text-sage"><Icon name={playing ? "pause" : "play"} /></button>
-          <button type="button" aria-label="Previous slide" onClick={() => go(at - 1)} className={`${square} bg-forest-deep text-white`}><Icon name="left" /></button>
+          <button type="button" aria-label="Previous slide" onClick={() => go(at - 1)} className={`${square} rounded-tl-xl bg-forest-deep text-white`}><Icon name="left" /></button>
           <button type="button" aria-label="Next slide" onClick={() => go(at + 1)} className={`${square} bg-leaf text-forest-deep`}><Icon name="right" /></button>
         </div>
       </div>
 
-      <div className="absolute right-0 bottom-0 hidden items-stretch bg-forest-deep lg:flex">
+      <div className="absolute right-0 bottom-0 hidden items-stretch overflow-hidden rounded-tl-2xl bg-forest-deep lg:flex">
         {slides.map((s, n) => (
           <button key={s.photo} type="button" onClick={() => go(n)} aria-label={`Show ${s.label}`} aria-current={n === at}
             className="group relative w-32 cursor-pointer text-left xl:w-36">

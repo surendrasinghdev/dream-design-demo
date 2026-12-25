@@ -5,9 +5,9 @@ import { img } from "@/lib/site";
 
 export function BeforeAfter({ before, after }: { before: string; after: string }) {
   const [pos, setPos] = useState(50);
-  const tag = "absolute top-3 bg-forest-deep/85 px-3 py-1 text-sm font-semibold sm:top-5 sm:text-base";
+  const tag = "absolute top-3 rounded-md bg-forest-deep/85 px-3 py-1 text-sm font-semibold sm:top-5 sm:text-base";
   return (
-    <div className="ba relative aspect-[4/3] overflow-hidden select-none lg:aspect-[16/10]" style={{ "--pos": `${pos}%` } as React.CSSProperties}>
+    <div className="ba relative aspect-[4/3] overflow-hidden rounded-2xl select-none lg:aspect-[16/10]" style={{ "--pos": `${pos}%` } as React.CSSProperties}>
       <img src={img(after)} width={1200} height={800} alt="Sample after photo: finished basement bar with navy cabinets and white countertops" loading="lazy" className="absolute inset-0 size-full object-cover" />
       <img src={img(before)} width={1200} height={800} alt="Sample before photo: unfinished basement used for storage" loading="lazy"
         className="absolute inset-0 size-full object-cover" style={{ clipPath: "inset(0 calc(100% - var(--pos)) 0 0)" }} />

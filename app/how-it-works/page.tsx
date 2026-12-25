@@ -21,7 +21,7 @@ export default function Page() {
           <Heading light small="The job" big="Step by step" />
           <ol className="mt-7 grid gap-4 lg:mt-12 lg:gap-6">
             {steps.map((s, n) => (
-              <li key={s.title} data-reveal="" className="grid bg-white sm:grid-cols-[16rem_1fr] lg:grid-cols-[24rem_1fr]">
+              <li key={s.title} data-reveal="" className="grid overflow-hidden rounded-xl bg-white sm:grid-cols-[16rem_1fr] lg:grid-cols-[24rem_1fr]">
                 <img src={img(s.photo)} width={1000} height={750} alt={s.alt} loading="lazy" className="h-44 w-full object-cover sm:h-full lg:max-h-72" />
                 <div className="flex gap-5 p-5 lg:items-center lg:gap-10 lg:p-10">
                   <span aria-hidden="true" className="text-5xl leading-none font-light text-leaf-dark lg:text-8xl">{n + 1}</span>

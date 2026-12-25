@@ -8,6 +8,7 @@ Next.js static export with Tailwind, deployed to GitHub Pages from `main`.
   See `components/QuoteForm.tsx`.
 - Multi-page site. Every service has its own page. Reviews stay on the home page.
 - Colors come from the business's current site: `#162415` dark green, `#32aa27` buttons.
+- Rounded corners: 8px for buttons and inputs, 12px for cards and photos, 16px for large panels. Sides that touch the screen edge stay square.
 - Phone layouts stay compact. Motion stays light and respects reduced motion.
 - Banner photos must be sharp at full width; check the source at 100% before using one.
 

@@ -36,11 +36,11 @@ export function Header() {
             </button>
             <div id="services-menu" className={`on-light absolute inset-x-0 top-full transition-[opacity,translate,visibility] duration-200 ${drop ? "" : "invisible -translate-y-2 opacity-0"}`}>
               <div className="wrap">
-                <ul className="ml-auto grid max-w-[62rem] grid-cols-3 gap-1 border-t-4 border-leaf bg-white p-4 text-ink shadow-[0_24px_60px_rgb(14_24_13/0.35)]">
+                <ul className="ml-auto grid max-w-[62rem] grid-cols-3 gap-1 rounded-b-2xl border-t-4 border-leaf bg-white p-4 text-ink shadow-[0_24px_60px_rgb(14_24_13/0.35)]">
                   {services.map((s) => (
                     <li key={s.slug}>
-                      <Link href={`/services/${s.slug}/`} onClick={close} aria-current={current(`/services/${s.slug}/`)} className="group flex items-center gap-4 p-3 transition-colors hover:bg-mist aria-[current=page]:bg-mist">
-                        <img src={img(s.cover.src)} width={1000} height={750} alt="" loading="lazy" className="size-16 shrink-0 object-cover" />
+                      <Link href={`/services/${s.slug}/`} onClick={close} aria-current={current(`/services/${s.slug}/`)} className="group flex items-center gap-4 rounded-lg p-3 transition-colors hover:bg-mist aria-[current=page]:bg-mist">
+                        <img src={img(s.cover.src)} width={1000} height={750} alt="" loading="lazy" className="size-16 shrink-0 rounded-lg object-cover" />
                         <span className="leading-snug">
                           <span className="block font-semibold group-hover:text-leaf-dark">{s.title}</span>
                           <span className="text-sm text-muted">{s.short}</span>
@@ -49,7 +49,7 @@ export function Header() {
                     </li>
                   ))}
                   <li className="col-span-2">
-                    <Link href="/contact/" onClick={close} className="flex h-full items-center justify-between bg-forest px-6 py-4 text-white transition-colors hover:bg-forest-line">
+                    <Link href="/contact/" onClick={close} className="flex h-full items-center justify-between rounded-lg bg-forest px-6 py-4 text-white transition-colors hover:bg-forest-line">
                       <span className="leading-snug"><span className="block font-semibold">Not sure what you need?</span><span className="text-sm text-sage">Tell us about the room and we will help you choose.</span></span>
                       <Icon name="right" className="size-6 text-leaf-bright" />
                     </Link>
@@ -70,7 +70,7 @@ export function Header() {
         </div>
       </div>
 
-      <dialog ref={panel} aria-label="Menu" onClick={(e) => e.target === e.currentTarget && close()} className="drawer m-0 ml-auto h-dvh max-h-none w-[min(23rem,88vw)] max-w-none bg-forest text-white lg:hidden">
+      <dialog ref={panel} aria-label="Menu" onClick={(e) => e.target === e.currentTarget && close()} className="drawer m-0 ml-auto h-dvh max-h-none w-[min(23rem,88vw)] max-w-none rounded-l-2xl bg-forest text-white lg:hidden">
         <div className="flex min-h-full flex-col">
           <div className="flex h-18 shrink-0 items-center justify-between border-b border-forest-line pr-3 pl-6">
             <span className="flex items-center gap-3 leading-tight">
@@ -87,7 +87,7 @@ export function Header() {
               {services.map((s) => (
                 <li key={s.slug}>
                   <Link href={`/services/${s.slug}/`} onClick={close} aria-current={current(`/services/${s.slug}/`)} className="flex items-center gap-3.5 py-1.5 text-base aria-[current=page]:text-leaf-bright">
-                    <img src={img(s.cover.src)} width={1000} height={750} alt="" loading="lazy" className="h-11 w-14 object-cover" />{s.title}
+                    <img src={img(s.cover.src)} width={1000} height={750} alt="" loading="lazy" className="h-11 w-14 rounded-md object-cover" />{s.title}
                   </Link>
                 </li>
               ))}
