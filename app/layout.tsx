@@ -1,19 +1,18 @@
 import type { Metadata } from "next";
-import { Besley, Public_Sans } from "next/font/google";
+import { Poppins } from "next/font/google";
 import "./globals.css";
 
-const besley = Besley({ subsets: ["latin"], weight: ["600", "700"], variable: "--font-besley" });
-const publicSans = Public_Sans({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-public-sans" });
+const poppins = Poppins({ subsets: ["latin"], weight: ["300", "400", "500", "600"], variable: "--font-poppins" });
 
 export const metadata: Metadata = {
-  title: "Countertops and cabinets in Knoxville | Dream Design Tops and Customs",
-  description: "Design concept. Granite, quartz and marble countertops, custom cabinets and refacing in Knoxville, TN.",
+  title: "Countertops, cabinets and remodeling in Knoxville | Dream Design Tops and Customs",
+  description: "Design concept. Countertops, custom cabinets, bathrooms and decks in Knoxville, TN.",
   robots: { index: false, follow: false },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${besley.variable} ${publicSans.variable}`}>
+    <html lang="en" className={poppins.variable}>
       <body>{children}</body>
     </html>
   );
