@@ -32,7 +32,7 @@ export function Footer() {
           </div>
         </div>
         <div className="border-t border-forest-line">
-          <div className="wrap flex flex-wrap justify-between gap-x-8 gap-y-1 py-5 text-base text-sage"><p>{site.name}</p><p>Created by Sanjay</p></div>
+          <div className="wrap flex flex-wrap justify-between gap-x-8 gap-y-1 py-5 text-base text-sage"><p>{site.name}</p><p>Developed by Surendra</p></div>
         </div>
       </footer>
       <Link href="/contact/" className="fixed top-1/2 right-0 z-20 hidden -translate-y-1/2 rotate-180 items-center rounded-r-xl bg-leaf px-6 py-3 font-semibold tracking-wide text-forest-deep shadow-lg transition-[translate,background-color] [writing-mode:vertical-rl] hover:bg-leaf-bright hover:-translate-x-1 lg:flex">
