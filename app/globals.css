@@ -50,3 +50,11 @@
 @keyframes rise { from { transform: translateY(24px); } }
 @keyframes slide-bar { from { transform: scaleX(0); } }
 @media print { .reveal-wait { opacity: 1; transform: none; } }
+
+/* Phone menu: slides in from the right. */
+html:has(.drawer[open]) { overflow: hidden; }
+.drawer { transition: translate 0.3s ease, overlay 0.3s allow-discrete, display 0.3s allow-discrete; translate: 100% 0; overscroll-behavior: contain; }
+.drawer[open] { translate: 0 0; }
+.drawer::backdrop { background: rgb(8 14 8 / 0.7); }
+@starting-style { .drawer[open] { translate: 100% 0; } }
+@media (prefers-reduced-motion: reduce) { .drawer { transition: none; } }

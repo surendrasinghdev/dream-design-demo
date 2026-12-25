@@ -2,16 +2,17 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { services } from "@/lib/services";
 import { img, nav, site } from "@/lib/site";
 import { Icon } from "./Icon";
 
 export function Header() {
   const path = usePathname();
-  const [menu, setMenu] = useState(false);
+  const panel = useRef<HTMLDialogElement>(null);
+  const [sub, setSub] = useState(false);
   const [drop, setDrop] = useState(false);
-  const close = () => { setMenu(false); setDrop(false); };
+  const close = () => { panel.current?.close(); setDrop(false); };
   useEffect(close, [path]);
   const current = (h: string) => (path === h ? "page" as const : undefined);
   const link = "flex items-center text-base font-medium whitespace-nowrap transition-colors hover:text-leaf-bright aria-[current=page]:text-leaf-bright";
@@ -20,7 +21,7 @@ export function Header() {
       <div className="wrap flex h-16 items-center justify-between gap-5 lg:h-20">
         <Link href="/" className="relative z-10 flex items-start gap-3 self-start lg:gap-4">
           <img src={img("logo")} width={420} height={365} alt="" className="mt-1.5 w-16 drop-shadow-lg lg:mt-2 lg:w-30" />
-          <span className="flex h-16 flex-col justify-center leading-tight lg:h-20">
+          <span className="flex h-16 flex-col justify-center leading-tight whitespace-nowrap lg:h-20">
             <span className="text-lg font-semibold lg:text-xl">Dream Design</span>
             <span className="text-sm text-leaf-bright">Tops and Customs</span>
           </span>
@@ -61,22 +62,45 @@ export function Header() {
         </nav>
 
         <a href={site.tel} className="btn-leaf hidden px-5 whitespace-nowrap xl:inline-flex"><Icon name="phone" />{site.phone}</a>
-        <button type="button" aria-expanded={menu} aria-controls="menu" onClick={() => setMenu(!menu)}
-          className="min-h-11 cursor-pointer border border-leaf px-4 text-base font-semibold lg:hidden">{menu ? "Close" : "Menu"}</button>
+        <div className="flex items-center gap-1 lg:hidden">
+          <a href={site.tel} aria-label={`Call ${site.phone}`} className="flex size-12 items-center justify-center text-leaf-bright max-[379px]:hidden"><Icon name="phone" className="size-6" /></a>
+          <button type="button" aria-label="Open menu" aria-haspopup="dialog" onClick={() => panel.current?.showModal()} className="-mr-3 flex size-12 cursor-pointer flex-col items-end justify-center gap-1.5 pr-3">
+            <span className="h-0.5 w-7 bg-white" /><span className="h-0.5 w-5 bg-leaf-bright" /><span className="h-0.5 w-7 bg-white" />
+          </button>
+        </div>
       </div>
 
-      <nav id="menu" aria-label="Mobile" hidden={!menu} className="max-h-[calc(100svh-10.75rem)] overflow-y-auto border-t border-forest-line lg:hidden">
-        <div className="wrap py-2">
-          <button type="button" aria-expanded={drop} aria-controls="mobile-services" onClick={() => setDrop(!drop)} className="flex w-full cursor-pointer items-center justify-between py-3 font-medium">
-            Services<Icon name="down" className={`size-5 text-leaf-bright transition-transform ${drop ? "rotate-180" : ""}`} />
-          </button>
-          <ul id="mobile-services" hidden={!drop} className="mb-2 border-l-2 border-leaf pl-4">
-            <li><Link href="/services/" onClick={close} className="block py-2.5 text-base text-sage">All services</Link></li>
-            {services.map((s) => <li key={s.slug}><Link href={`/services/${s.slug}/`} onClick={close} className="block py-2.5 text-base">{s.title}</Link></li>)}
-          </ul>
-          {nav.map(([t, h]) => <Link key={h} href={h} onClick={close} className="block border-t border-forest-line py-3 font-medium">{t}</Link>)}
+      <dialog ref={panel} aria-label="Menu" onClick={(e) => e.target === e.currentTarget && close()} className="drawer m-0 ml-auto h-dvh max-h-none w-[min(23rem,88vw)] max-w-none bg-forest text-white lg:hidden">
+        <div className="flex min-h-full flex-col">
+          <div className="flex h-18 shrink-0 items-center justify-between border-b border-forest-line pr-3 pl-6">
+            <span className="flex items-center gap-3 leading-tight">
+              <img src={img("logo")} width={420} height={365} alt="" className="w-13" />
+              <span><span className="block font-semibold">Dream Design</span><span className="text-sm text-leaf-bright">Tops and Customs</span></span>
+            </span>
+            <button type="button" aria-label="Close menu" onClick={close} className="flex size-12 cursor-pointer items-center justify-center"><Icon name="close" className="size-7" /></button>
+          </div>
+          <nav aria-label="Mobile" className="grow px-6 py-2">
+            <button type="button" aria-expanded={sub} aria-controls="mobile-services" onClick={() => setSub(!sub)} className="flex w-full cursor-pointer items-center justify-between py-4 text-lg font-medium">
+              Services<Icon name="down" className={`size-5 text-leaf-bright transition-transform ${sub ? "rotate-180" : ""}`} />
+            </button>
+            <ul id="mobile-services" hidden={!sub} className="pb-3">
+              {services.map((s) => (
+                <li key={s.slug}>
+                  <Link href={`/services/${s.slug}/`} onClick={close} aria-current={current(`/services/${s.slug}/`)} className="flex items-center gap-3.5 py-1.5 text-base aria-[current=page]:text-leaf-bright">
+                    <img src={img(s.cover.src)} width={1000} height={750} alt="" loading="lazy" className="h-11 w-14 object-cover" />{s.title}
+                  </Link>
+                </li>
+              ))}
+              <li><Link href="/services/" onClick={close} className="block py-3 text-base font-medium text-leaf-bright">See all services</Link></li>
+            </ul>
+            {nav.map(([t, h]) => <Link key={h} href={h} onClick={close} aria-current={current(h)} className="block border-t border-forest-line py-4 text-lg font-medium aria-[current=page]:text-leaf-bright">{t}</Link>)}
+          </nav>
+          <div className="grid shrink-0 gap-3 bg-forest-deep p-6">
+            <Link href="/contact/" onClick={close} className="btn-leaf">Get a quote</Link>
+            <a href={site.tel} className="btn-line"><Icon name="phone" />{site.phone}</a>
+          </div>
         </div>
-      </nav>
+      </dialog>
     </header>
   );
 }

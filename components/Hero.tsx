@@ -29,9 +29,9 @@ export function Hero() {
     return () => clearTimeout(t);
   }, [at, running]);
 
-  const square = "flex size-12 cursor-pointer items-center justify-center transition-colors lg:size-14";
+  const square = "flex size-14 cursor-pointer items-center justify-center transition-colors";
   return (
-    <section aria-roledescription="carousel" aria-label="Our services in photos" className="relative overflow-hidden bg-forest lg:h-[min(44rem,calc(100svh-7rem))] lg:min-h-[36rem]"
+    <section aria-roledescription="carousel" aria-label="Our services in photos" className="relative h-[calc(100svh-10.75rem)] max-h-[44rem] min-h-[29rem] overflow-hidden bg-forest lg:max-h-none lg:h-[min(44rem,calc(100svh-7rem))] lg:min-h-[36rem]"
       onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)} onFocus={() => setHold(true)} onBlur={() => setHold(false)}
       onTouchStart={(e) => { startX.current = e.touches[0].clientX; }}
       onTouchEnd={(e) => {
@@ -39,7 +39,7 @@ export function Hero() {
         if (startX.current !== null && Math.abs(d) > 45) go(at + (d < 0 ? 1 : -1));
         startX.current = null;
       }}>
-      <div className="relative aspect-[8/7] sm:aspect-[16/9] lg:absolute lg:inset-0 lg:aspect-auto">
+      <div className="absolute inset-x-0 top-0 bottom-[34%] lg:bottom-0">
         {slides.map((s, n) => (n === 0 || ready) && (
           <picture key={s.photo}>
             <source media="(max-width: 639px)" srcSet={img(`${s.photo}-phone`)} />
@@ -48,21 +48,19 @@ export function Hero() {
               className={`absolute inset-0 size-full object-cover transition-opacity duration-700 ${n === at ? "opacity-100" : "opacity-0"}`} />
           </picture>
         ))}
+        <div className="absolute inset-0 bg-linear-to-t from-forest from-3% via-forest/80 via-28% to-transparent to-55% lg:hidden" />
         <div className="absolute inset-0 hidden bg-linear-to-r from-forest from-25% via-forest/75 via-40% to-transparent to-62% lg:block" />
-        <div className="absolute right-0 bottom-0 flex lg:hidden">
-          <button type="button" aria-label="Previous slide" onClick={() => go(at - 1)} className={`${square} bg-forest text-white`}><Icon name="left" /></button>
-          <button type="button" aria-label="Next slide" onClick={() => go(at + 1)} className={`${square} bg-leaf text-forest-deep`}><Icon name="right" /></button>
-        </div>
       </div>
 
-      <div className="wrap relative grid py-7 lg:h-full lg:items-center lg:pt-0 lg:pb-16">
+      <div className="wrap relative grid h-full items-end pb-16 lg:items-center lg:pb-16">
         {slides.map((s, n) => {
           const H = n === 0 ? "h1" : "h2";
           return (
             <div key={s.photo} aria-hidden={n !== at} className={`col-start-1 row-start-1 max-w-[34rem] transition-[opacity,translate] duration-500 ${n === at ? "" : "invisible translate-y-4 opacity-0"}`}>
               <p className="eyebrow text-leaf-bright">{s.label}</p>
               <H className="mt-2 text-[2.125rem] leading-[1.12] font-light lg:mt-3 lg:text-[3.75rem]">{s.title}</H>
-              <p className="mt-3 lg:mt-5 lg:text-xl lg:font-light">{s.text}</p>
+              <p className="mt-5 text-xl font-light max-lg:hidden">{s.text}</p>
+              <Link href={s.href} className="mt-2 inline-flex min-h-11 items-center gap-2 font-semibold text-leaf-bright lg:hidden">See {s.label.toLowerCase()}<Icon name="right" className="size-5" /></Link>
               <div className="mt-8 hidden gap-3 lg:flex">
                 <Link href="/contact/" className="btn-leaf">Get a quote</Link>
                 <Link href={s.href} className="btn-line">See {s.label.toLowerCase()}</Link>
@@ -70,6 +68,22 @@ export function Hero() {
             </div>
           );
         })}
+      </div>
+
+      <div className="absolute inset-x-0 bottom-0 flex h-14 items-center justify-between pl-6 lg:hidden">
+        <div className="flex">
+          {slides.map((s, n) => (
+            <button key={s.photo} type="button" onClick={() => go(n)} aria-label={`Show ${s.label}`} aria-current={n === at} className="flex h-12 cursor-pointer items-center pr-2">
+              <span className={`h-1 overflow-hidden transition-[width] duration-300 ${n === at ? "w-12 bg-white/30" : "w-6 bg-white/45"}`}>
+                {n === at && <span key={`${at}${running}`} className={`block h-full bg-leaf-bright ${running ? "slide-bar" : ""}`} style={{ animationDuration: `${SECONDS}s` }} />}
+              </span>
+            </button>
+          ))}
+        </div>
+        <div className="flex">
+          <button type="button" aria-label="Previous slide" onClick={() => go(at - 1)} className={`${square} bg-forest-deep text-white`}><Icon name="left" /></button>
+          <button type="button" aria-label="Next slide" onClick={() => go(at + 1)} className={`${square} bg-leaf text-forest-deep`}><Icon name="right" /></button>
+        </div>
       </div>
 
       <div className="absolute right-0 bottom-0 hidden items-stretch bg-forest-deep lg:flex">

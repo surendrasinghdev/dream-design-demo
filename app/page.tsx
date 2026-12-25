@@ -9,7 +9,7 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <section className="wrap pt-6 pb-13 lg:pt-28 lg:pb-28">
+      <section className="wrap pt-12 pb-13 lg:pt-28 lg:pb-28">
         <div className="mb-7 lg:mb-12"><Heading small="Our" big="Services" /></div>
         <ServiceCards />
       </section>
