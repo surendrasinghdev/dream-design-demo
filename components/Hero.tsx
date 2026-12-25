@@ -6,7 +6,7 @@ import { slides } from "@/lib/services";
 import { img } from "@/lib/site";
 import { Icon } from "./Icon";
 
-const SECONDS = 6;
+const SECONDS = 4;
 
 export function Hero() {
   const [at, setAt] = useState(0);
@@ -32,9 +32,11 @@ export function Hero() {
   const square = "flex size-14 cursor-pointer items-center justify-center transition-colors";
   return (
     <section aria-roledescription="carousel" aria-label="Our services in photos" className="relative h-[calc(100svh-10.75rem)] max-h-[44rem] min-h-[29rem] overflow-hidden bg-forest lg:max-h-none lg:h-[min(44rem,calc(100svh-7rem))] lg:min-h-[36rem]"
-      onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)} onFocus={() => setHold(true)} onBlur={() => setHold(false)}
-      onTouchStart={(e) => { startX.current = e.touches[0].clientX; }}
+      onFocus={(e) => setHold(e.target.matches(":focus-visible"))} onBlur={() => setHold(false)}
+      onTouchCancel={() => { startX.current = null; setHold(false); }}
+      onTouchStart={(e) => { setHold(true); startX.current = e.touches[0].clientX; }}
       onTouchEnd={(e) => {
+        setHold(false);
         const d = e.changedTouches[0].clientX - (startX.current ?? 0);
         if (startX.current !== null && Math.abs(d) > 45) go(at + (d < 0 ? 1 : -1));
         startX.current = null;
@@ -81,6 +83,7 @@ export function Hero() {
           ))}
         </div>
         <div className="flex">
+          <button type="button" aria-label={playing ? "Pause slides" : "Play slides"} onClick={() => setPlaying(!playing)} className="flex size-12 cursor-pointer items-center justify-center self-center text-sage"><Icon name={playing ? "pause" : "play"} /></button>
           <button type="button" aria-label="Previous slide" onClick={() => go(at - 1)} className={`${square} bg-forest-deep text-white`}><Icon name="left" /></button>
           <button type="button" aria-label="Next slide" onClick={() => go(at + 1)} className={`${square} bg-leaf text-forest-deep`}><Icon name="right" /></button>
         </div>
