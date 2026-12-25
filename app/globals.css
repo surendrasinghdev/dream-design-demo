@@ -58,13 +58,3 @@ html:has(.drawer[open]) { overflow: hidden; }
 .drawer::backdrop { background: rgb(8 14 8 / 0.7); }
 @starting-style { .drawer[open] { translate: 100% 0; } }
 @media (prefers-reduced-motion: reduce) { .drawer { transition: none; } }
-
-/* Home page offer: rises in softly, badge pops once. */
-html:has(.popup[open]) { overflow: hidden; }
-.popup { transition: opacity 0.35s ease, translate 0.35s ease, scale 0.35s ease, overlay 0.35s allow-discrete, display 0.35s allow-discrete; opacity: 0; translate: 0 2rem; scale: 0.96; }
-.popup[open] { opacity: 1; translate: 0 0; scale: 1; }
-.popup::backdrop { background: rgb(8 14 8 / 0.72); }
-@starting-style { .popup[open] { opacity: 0; translate: 0 2rem; scale: 0.96; } }
-.popup[open] .offer-badge { animation: pop 0.5s 0.3s cubic-bezier(0.3, 1.5, 0.6, 1) both; }
-@keyframes pop { from { transform: scale(0) rotate(-20deg); } to { transform: rotate(-8deg); } }
-@media (prefers-reduced-motion: reduce) { .popup { transition: none; } }

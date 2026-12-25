@@ -13,5 +13,6 @@ Next.js static export with Tailwind, deployed to GitHub Pages from `main`.
 - Banner photos must be sharp at full width; check the source at 100% before using one.
 
 ## Content rules
+- No deals, discounts or free items unless the owner has confirmed them.
 - Do not invent awards, reviews, licenses, warranties, prices or timelines.
 - Slider photos named `sample-*` are not the owner's work and must stay labeled "sample".

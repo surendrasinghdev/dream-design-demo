@@ -7,9 +7,15 @@ import "./globals.css";
 
 const poppins = Poppins({ subsets: ["latin"], weight: ["300", "400", "500", "600"], variable: "--font-poppins" });
 
+// Chat apps need a full address for the link preview photo.
+const home = "https://surendrasinghdev.github.io/dream-design-demo";
+const photo = { url: `${home}/images/share.jpg`, width: 1200, height: 630, alt: "White kitchen with a two-level island and wood floor" };
+
 export const metadata: Metadata = {
   title: { default: "Countertops, cabinets and remodeling in Knoxville | Dream Design", template: "%s | Dream Design, Knoxville" },
   description: "Design concept. Countertops, custom cabinets, bathrooms and decks in Knoxville, TN.",
+  openGraph: { type: "website", siteName: "Dream Design Tops and Customs", images: [photo] },
+  twitter: { card: "summary_large_image", images: [photo] },
   robots: { index: false, follow: false },
 };
 
