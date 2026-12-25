@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+@theme {
+  --color-green: #1e3a2c;
+  --color-green-deep: #14261d;
+  --color-cream: #f7f3eb;
+  --color-stone: #eae3d6;
+  --color-ink: #1c211e;
+  --color-muted: #55605a;
+  --color-brass: #d9a441;
+  --font-heading: var(--font-besley), Georgia, serif;
+  --font-body: var(--font-public-sans), system-ui, sans-serif;
+  --radius-card: 6px;
+  --radius-control: 4px;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+  body { @apply bg-cream font-body text-ink; font-size: 1.0625rem; line-height: 1.6; }
+  h1, h2, h3 { @apply font-heading text-green; text-wrap: balance; }
+  :focus-visible { outline: 3px solid var(--color-green); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+  }
+}
+
+@utility wrap { width: 100%; max-width: 1208px; margin-inline: auto; padding-inline: 1.5rem; }
+@utility section { padding-block: 4rem; @media (width >= 64rem) { padding-block: 6.5rem; } }
+@utility btn-primary {
+  @apply inline-flex min-h-12 items-center justify-center rounded-control bg-brass px-6 font-semibold text-green-deep transition-colors;
+  &:hover { background: #cb9634; }
+}
+@utility btn-outline {
+  @apply inline-flex min-h-12 items-center justify-center rounded-control border-2 border-green px-6 font-semibold text-green transition-colors;
+  &:hover { @apply bg-green text-cream; }
+}
