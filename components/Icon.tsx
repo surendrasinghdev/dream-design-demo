@@ -7,6 +7,10 @@ const paths = {
   talk: "M4 4h16v12H10l-5 4v-4H4z",
   measure: "M2 8h20v8H2zM6 8v4M10 8v3M14 8v4M18 8v3",
   build: "M14 6l4 4M3 21l9-9M12 4l3-2 7 7-2 3-3-1-4-4z",
+  pause: "M8 5v14M16 5v14",
+  play: "M7 4l13 8-13 8z",
+  down: "M6 9l6 6 6-6",
+  check: "M4 12l5 5L20 6",
   left: "M15 5l-7 7 7 7",
   right: "M9 5l7 7-7 7",
 };

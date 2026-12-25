@@ -1,9 +1,11 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
 /** Slides [data-reveal] blocks in once as they enter the screen. Without JS or with reduced motion they are simply visible. */
 export function Motion() {
+  const path = usePathname();
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const io = new IntersectionObserver((entries) => {
@@ -18,6 +20,6 @@ export function Motion() {
       io.observe(el);
     }
     return () => io.disconnect();
-  }, []);
+  }, [path]);
   return null;
 }
